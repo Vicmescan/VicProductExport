@@ -1,7 +1,7 @@
 {
     "name": "vicmescan/vic-product-export",
     "description": "Export products to Excel (.xlsx) from the Shopware admin",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "type": "shopware-platform-plugin",
     "license": "MIT",
     "authors": [

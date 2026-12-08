@@ -1,7 +1,6 @@
 <?php declare(strict_types=1);
 
 namespace Vic\ProductExport\Controller;
-
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
@@ -14,14 +13,12 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\RangeFilter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
-
 #[Route(defaults: ['_routeScope' => ['api'], '_acl' => ['product:read']])]
 class ExportController
 {
     public function __construct(
         private readonly EntityRepository $productRepository,
     ) {}
-
     #[Route(
         path: '/api/_action/vic-product-export/export',
         name: 'api.action.vic_product_export.export',
@@ -33,12 +30,9 @@ class ExportController
         $fields = $body['fields'] ?? ['name', 'productNumber'];
         $filters = $body['filters'] ?? [];
         $fieldLabels = $body['fieldLabels'] ?? [];
-
         $criteria = $this->buildCriteria($fields, $filters);
         $products = $this->productRepository->search($criteria, $context);
-
         $spreadsheet = $this->buildSpreadsheet($fields, $fieldLabels, $products->getElements());
-
         return new StreamedResponse(
             function () use ($spreadsheet): void {
                 $writer = new Xlsx($spreadsheet);
@@ -53,12 +47,10 @@ class ExportController
             ]
         );
     }
-
     private function buildCriteria(array $fields, array $filters): Criteria
     {
         $criteria = new Criteria();
         $criteria->setLimit(10000);
-
         if (in_array('manufacturer', $fields, true)) {
             $criteria->addAssociation('manufacturer');
         }
@@ -77,7 +69,6 @@ class ExportController
         if (in_array('deliveryTime', $fields, true)) {
             $criteria->addAssociation('deliveryTime');
         }
-
         if (!empty($filters['onlyActive'])) {
             $criteria->addFilter(new EqualsFilter('active', true));
         }
@@ -87,18 +78,14 @@ class ExportController
         if (!empty($filters['categoryId'])) {
             $criteria->addFilter(new EqualsFilter('categories.id', $filters['categoryId']));
         }
-
         return $criteria;
     }
-
     private function buildSpreadsheet(array $fields, array $fieldLabels, array $products): Spreadsheet
     {
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Products');
-
         $builtinLabels = $this->getFieldLabels();
-
         // Header row
         $col = 1;
         foreach ($fields as $field) {
@@ -106,7 +93,6 @@ class ExportController
             $sheet->getCell([$col, 1])->setValue($label);
             $col++;
         }
-
         // Style header
         $lastCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(count($fields));
         $sheet->getStyle("A1:{$lastCol}1")->applyFromArray([
@@ -114,7 +100,6 @@ class ExportController
             'fill' => ['fillType' => Fill::FILL_SOLID, 'color' => ['rgb' => '2E7D32']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
-
         // Data rows
         $row = 2;
         foreach ($products as $product) {
@@ -125,15 +110,12 @@ class ExportController
             }
             $row++;
         }
-
         // Auto-size columns
         foreach (range(1, count($fields)) as $colIndex) {
             $sheet->getColumnDimensionByColumn($colIndex)->setAutoSize(true);
         }
-
         return $spreadsheet;
     }
-
     private function getFieldValue(mixed $product, string $field): mixed
     {
         // Custom fields from plugins (prefix: "custom:")
@@ -143,12 +125,12 @@ class ExportController
             $value = $customFields[$key] ?? '';
             return is_array($value) ? implode(', ', $value) : (string) $value;
         }
-
         return match ($field) {
             // Basic
             'name'            => (string) ($product->getName() ?? ''),
             'productNumber'   => (string) ($product->getProductNumber() ?? ''),
             'price'           => $this->formatPriceCollection($product->getPrice()),
+            'listPrice'       => $this->formatListPrice($product->getPrice()),
             'purchasePrice'   => $this->formatPriceCollection($product->getPurchasePrices()),
             'stock'           => (int) $product->getStock(),
             'availableStock'  => (int) $product->getAvailableStock(),
@@ -178,17 +160,20 @@ class ExportController
             default           => '',
         };
     }
-
     private function formatPriceCollection(mixed $prices): float|string
     {
         if (!$prices || $prices->count() === 0) {
             return '';
         }
         $first = $prices->first();
-
         return $first ? round($first->getGross(), 2) : '';
     }
-
+    // Use the same price entry as the existing gross price export.
+    private function formatListPrice(mixed $prices): float|string
+    {
+        $listPrice = $prices?->first()?->getListPrice();
+        return $listPrice !== null ? round($listPrice->getGross(), 2) : '';
+    }
     private function formatCollection(mixed $collection): string
     {
         if (!$collection) {
@@ -201,10 +186,8 @@ class ExportController
                 $names[] = $name;
             }
         }
-
         return implode(', ', $names);
     }
-
     private function formatProperties(mixed $product): string
     {
         $properties = $product->getProperties();
@@ -219,16 +202,15 @@ class ExportController
                 $parts[] = "{$groupName}: {$valueName}";
             }
         }
-
         return implode(', ', $parts);
     }
-
     private function getFieldLabels(): array
     {
         return [
             'name'            => 'Name',
             'productNumber'   => 'SKU',
             'price'           => 'Price (gross)',
+            'listPrice'       => 'List price (gross)',
             'purchasePrice'   => 'Purchase price',
             'stock'           => 'Stock',
             'availableStock'  => 'Available stock',

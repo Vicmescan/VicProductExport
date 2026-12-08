@@ -23,7 +23,7 @@ A Shopware 6 plugin that lets you export products to `.xlsx` directly from the a
 
 | Group | Fields |
 |---|---|
-| Basic | Name, SKU, Price (gross), Purchase price, Stock, Available stock, Active |
+| Basic | Name, SKU, Sales Price (gross), List price (gross), Purchase price (nett), Stock, Available stock, Active |
 | Identity | EAN, Release date, Topseller, Shipping free |
 | Relations | Manufacturer, Categories, Tags, Tax rate, Delivery time |
 | Dimensions | Weight, Height, Width, Length |

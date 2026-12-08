@@ -1,0 +1,14 @@
+// Use the full available administration width, including Shopware cards.
+.vic-product-export-page {
+    .vic-product-export-page__content {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .vic-product-export-page__card {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+}

@@ -31,6 +31,7 @@
             "name": "Nombre",
             "productNumber": "SKU",
             "price": "Precio (PVP)",
+            "listPrice": "Precio de lista (bruto)",
             "purchasePrice": "Precio de coste",
             "stock": "Stock",
             "availableStock": "Stock disponible",

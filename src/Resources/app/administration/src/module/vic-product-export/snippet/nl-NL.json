@@ -1,0 +1,64 @@
+{
+    "vic-product-export": {
+        "general": {
+            "title": "Productexport",
+            "description": "Exporteer producten naar Excel",
+            "menuLabel": "Exporteren naar Excel"
+        },
+        "page": {
+            "title": "Producten exporteren naar Excel",
+            "exportButton": "Exporteren als .xlsx",
+            "fieldsTitle": "Selecteer velden om te exporteren",
+            "orderTitle": "Kolomvolgorde",
+            "orderHint": "Sleep rijen om de kolomvolgorde in het geëxporteerde bestand te wijzigen.",
+            "filtersTitle": "Filters",
+            "selectAll": "Alles selecteren",
+            "selectNone": "Alles deselecteren",
+            "onlyActive": "Alleen actieve producten",
+            "minStock": "Minimale voorraad",
+            "successMessage": "Export voltooid. Het downloaden van het bestand is gestart."
+        },
+        "groups": {
+            "basic": "Basis",
+            "identity": "Identificatie",
+            "relations": "Relaties",
+            "dimensions": "Afmetingen",
+            "purchase": "Inkoopinstellingen",
+            "content": "Inhoud",
+            "custom": "Aangepaste velden"
+        },
+        "fields": {
+            "name": "Productnaam",
+            "productNumber": "SKU",
+            "price": "Verkoopprijs (incl. btw)",
+            "purchasePrice": "Inkoopprijs (excl. btw)",
+            "stock": "Voorraad",
+            "availableStock": "Beschikbare voorraad",
+            "active": "Actief",
+            "ean": "EAN",
+            "releaseDate": "Releasedatum",
+            "markAsTopseller": "Topverkoper",
+            "shippingFree": "Gratis verzending",
+            "manufacturer": "Fabrikant",
+            "categories": "Categorieën",
+            "tags": "Tags",
+            "tax": "Btw-tarief (%)",
+            "deliveryTime": "Levertijd",
+            "weight": "Gewicht (kg)",
+            "height": "Hoogte (cm)",
+            "width": "Breedte (cm)",
+            "length": "Lengte (cm)",
+            "minPurchase": "Min. afname",
+            "maxPurchase": "Max. afname",
+            "description": "Omschrijving",
+            "properties": "Eigenschappen"
+        }
+    },
+    "sw-privileges": {
+        "permissions": {
+            "vic_product_export": {
+                "label": "Productexport"
+            }
+        }
+    }
+}

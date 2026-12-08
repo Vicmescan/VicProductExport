@@ -31,6 +31,7 @@
             "name": "Name",
             "productNumber": "SKU",
             "price": "Price (gross)",
+            "listPrice": "List price (gross)",
             "purchasePrice": "Purchase price",
             "stock": "Stock",
             "availableStock": "Available stock",
